@@ -1,0 +1,10 @@
+import { it } from 'node:test';
+import assert from 'node:assert/strict';
+import { WH0_SESSIONS } from './wh0Sessions';
+
+it('schedules session 258 with Rue Jay for Friday December 4 at the existing 6 PM Pacific slot', () => {
+  const session = WH0_SESSIONS.find((show) => show.number === 258);
+  assert.ok(session);
+  assert.equal(session.broadcastDate, '2026-12-04T18:00:00');
+  assert.equal(session.guest, 'Rue Jay');
+});
