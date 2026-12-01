@@ -23,6 +23,7 @@ export type Database = {
           last_used_at: string | null
           service_name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -50,6 +51,7 @@ export type Database = {
           success: boolean | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           endpoint: string
@@ -78,6 +80,7 @@ export type Database = {
           version: string | null
           visitor_hash: string | null
         }
+        ComputedFields: never
         Insert: {
           country?: string | null
           country_code?: string | null
@@ -107,6 +110,7 @@ export type Database = {
           name: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -142,6 +146,7 @@ export type Database = {
           tags: string[] | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: Database["public"]["Enums"]["news_category"]
           content?: string | null
@@ -190,6 +195,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           audio_url: string
           completed?: boolean | null
@@ -228,6 +234,7 @@ export type Database = {
           sent_by: string | null
           subject: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -265,6 +272,7 @@ export type Database = {
           unsubscribe_token: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           browser?: string | null
           city?: string | null
@@ -309,6 +317,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -340,6 +349,7 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           album_art_url?: string | null
           artist?: string | null
@@ -370,6 +380,7 @@ export type Database = {
           id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           display_name?: string | null
@@ -396,6 +407,7 @@ export type Database = {
           sent_by: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           id?: string
@@ -425,6 +437,7 @@ export type Database = {
           p256dh: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           auth: string
           created_at?: string
@@ -456,6 +469,7 @@ export type Database = {
           source_url: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           album_art_url?: string | null
           artist: string
@@ -494,6 +508,7 @@ export type Database = {
           normalized_title_nospace: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           artist: string
           created_at?: string
@@ -531,6 +546,7 @@ export type Database = {
           status: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -572,6 +588,7 @@ export type Database = {
           title: string
           track_order: number
         }
+        ComputedFields: never
         Insert: {
           album?: string | null
           amazon_url?: string | null
@@ -612,6 +629,7 @@ export type Database = {
           visited_at: string
           visitor_hash: string
         }
+        ComputedFields: never
         Insert: {
           country?: string | null
           country_code?: string | null
@@ -666,6 +684,7 @@ export type Database = {
           updated_at: string
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           artist_name: string
@@ -749,6 +768,7 @@ export type Database = {
           user_id: string | null
           visitor_hash: string
         }
+        ComputedFields: never
         Insert: {
           action?: string
           artist: string
@@ -793,6 +813,7 @@ export type Database = {
           user_id: string | null
           visitor_hash: string
         }
+        ComputedFields: never
         Insert: {
           artist: string
           country?: string | null
@@ -828,6 +849,7 @@ export type Database = {
           ip_address: string
           success: boolean | null
         }
+        ComputedFields: never
         Insert: {
           attempted_at?: string
           id?: string
@@ -849,6 +871,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -878,6 +901,7 @@ export type Database = {
           region: string | null
           subscribed_at: string | null
         }
+        ComputedFields: never
         Insert: {
           browser?: string | null
           city?: string | null
@@ -906,13 +930,34 @@ export type Database = {
       }
     }
     Functions: {
-      cleanup_old_notifications: { Args: never; Returns: undefined }
-      cleanup_old_request_logs: { Args: never; Returns: undefined }
-      cleanup_old_site_visits: { Args: never; Returns: undefined }
-      cleanup_old_subscriber_tracking_data: { Args: never; Returns: undefined }
-      cleanup_old_track_likes: { Args: never; Returns: undefined }
-      cleanup_old_track_preview_plays: { Args: never; Returns: undefined }
-      cleanup_old_unsubscribe_attempts: { Args: never; Returns: undefined }
+      cleanup_old_notifications: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      cleanup_old_request_logs: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      cleanup_old_site_visits: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      cleanup_old_subscriber_tracking_data: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      cleanup_old_track_likes: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      cleanup_old_track_preview_plays: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      cleanup_old_unsubscribe_attempts: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       get_download_stats: {
         Args: { end_date?: string; start_date?: string }
         Returns: {
@@ -924,7 +969,7 @@ export type Database = {
       }
       get_listener_analytics:
         | {
-            Args: never
+            Args: Record<PropertyKey, never>
             Returns: {
               avg_progress: number
               completions: number
@@ -949,7 +994,7 @@ export type Database = {
           }
       get_listener_summary:
         | {
-            Args: never
+            Args: Record<PropertyKey, never>
             Returns: {
               total_completions: number
               total_episodes_played: number
