@@ -2,7 +2,7 @@
 - [x] Create Wh0 Plays Sessions 258 with Rue Jay for Friday, December 4, 2026; all 14 cues and ordered tracks preserved and mirrored in show_tracks; Shows click-through, adjacent navigation, artwork, reload, and desktop/mobile verified in preview.
 - [x] Create Wh0 Plays Sessions 257 for Friday, November 27, 2026 with 16 timestamped tracks; route, sitemap, feed, navigation and show_tracks wired; page and Shows listing verified.
 - [x] Create Future Dance Anthems 433 with 26 tracks for Friday, November 27, 2026; route, sitemap, Shows listing and show_tracks wired; page verified with playback disabled.
-- [ ] Link official episode 433 audio and length — blocked: not yet in the official podcast feed
+- [x] Enable episode 433 with official RSS audio, December 4 publication date and 1:40:37 length; real advancing audio, pause/resume and 24 regression tests verified before publication.
 - [x] Review the pending episode playback fix: 24 tests passed; desktop/mobile recovery, bounded failure, pause/resume, position, refresh and live radio verified; fresh security scan has no critical findings. Signed-in cross-device resume unavailable with the user-managed backend.
 - [x] Publish the reviewed changes; public danceoneradio.com verified on November 25, 2026 serving a new bundle with episode recovery and advancing episode 432 audio.
 - [x] Fix episode 432's reproduced false-playing state; verify delayed-audio recovery, bounded failure/retry, preserved position, pause/resume/refresh, mobile, and live playback in preview only.

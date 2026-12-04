@@ -45,11 +45,11 @@ type FeedItem =
 const UPCOMING_FDA_EPISODES: Episode[] = [
   {
     title: 'Anthems of the week 433',
-    description: 'Future Dance Anthems with Mario, broadcasting Friday at 5 PM Pacific. View the full episode tracklist now; audio will be available after broadcast.',
-    pubDate: '2026-11-27T17:00:00-08:00',
-    enclosure: { url: '', type: 'audio/mpeg' },
-    duration: 'Coming soon',
-    guid: 'upcoming-fda-433',
+    description: 'Future dance anthems that rule dance and electronic scene.',
+    pubDate: '2026-12-04T18:54:27Z',
+    enclosure: { url: "https://media.blubrry.com/biggest_tunes_with_mario_135/mc.blubrry.com/biggest_tunes_with_mario_135/Biggest-Tunes-with-Mario-433-streamed.mp3?awCollectionId=673838&awEpisodeId=12341076&aw_0_azn.pgenre=Music&aw_0_1st.ri=blubrry&aw_0_azn.pcountry=US&aw_0_azn.planguage=en-us&cat_exclude=IAB1-8%2CIAB1-9%2CIAB7-41%2CIAB8-5%2CIAB8-18%2CIAB11-4%2CIAB23%2CIAB24%2CIAB25%2CIAB26&aw_0_cnt.rss=https%3A%2F%2Ffeeds.blubrry.com%2Ffeeds%2Fbiggest_tunes_with_mario_135.xml", type: 'audio/mpeg' },
+    duration: '1:40:37',
+    guid: 'https://blubrry.com/biggest_tunes_with_mario_135/156222000/anthems-of-the-week-433/',
     episodeNumber: 433,
   },
 ];
