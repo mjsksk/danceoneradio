@@ -8,3 +8,10 @@ it('schedules session 258 with Rue Jay for Friday December 4 at the existing 6 P
   assert.equal(session.broadcastDate, '2026-12-04T18:00:00');
   assert.equal(session.guest, 'Rue Jay');
 });
+
+it('schedules session 259 with Bad Intentions for Friday December 11 at 6 PM Pacific', () => {
+  const session = WH0_SESSIONS.find((show) => show.number === 259);
+  assert.ok(session);
+  assert.equal(session.broadcastDate, '2026-12-11T18:00:00');
+  assert.equal(session.guest, 'Bad Intentions');
+});

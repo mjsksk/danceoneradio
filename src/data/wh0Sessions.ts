@@ -13,6 +13,14 @@ export interface Wh0Session {
 
 export const WH0_SESSIONS: Wh0Session[] = [
   {
+    number: 259,
+    title: 'Wh0 Plays Sessions Episode 259 with Bad Intentions',
+    guest: 'Bad Intentions',
+    link: '/show/wh0-plays-sessions/259',
+    broadcastDate: '2026-12-11T18:00:00',
+    genres: 'House • Tech House • Dance',
+  },
+  {
     number: 258,
     title: 'Wh0 Plays Sessions Episode 258 with Rue Jay',
     guest: 'Rue Jay',
