@@ -5,6 +5,7 @@ import { initializeConsentMode } from '@/utils/googleConsentMode'
 import { initializeConsentScripts, getConsent } from '@/utils/consentManager'
 import { updateConsentMode } from '@/utils/googleConsentMode'
 import { initializeOpenAIPixel } from '@/utils/openaiPixel'
+import { decideUpdateReload } from '@/utils/appUpdateReload'
 
 declare const __BUILD_VERSION__: string | undefined;
 
@@ -71,14 +72,40 @@ if (import.meta.env.DEV && 'serviceWorker' in navigator) {
     const appBuildVersion = typeof __BUILD_VERSION__ === 'string' ? __BUILD_VERSION__ : 'dev';
     const reloadKey = 'dance-one-radio-update-reload';
 
+    // A new version must never refresh the page under a listener: once they
+    // have touched the page or audio is running, the refresh waits for a
+    // silent background tab (or simply the next normal page load).
+    let userInteracted = false;
+    let pendingReload: string | null = null;
+    const markInteracted = () => { userInteracted = true; };
+    for (const type of ['pointerdown', 'keydown', 'touchstart'] as const) {
+      window.addEventListener(type, markInteracted, { capture: true, passive: true });
+    }
+    const audioActive = () => Array.from(document.querySelectorAll('audio, video'))
+      .some((media) => !(media as HTMLMediaElement).paused);
+
     const reloadOnce = (reason: string) => {
       if (!hadController || refreshing) return;
       const marker = `${reason}:${appBuildVersion}`;
       if (sessionStorage.getItem(reloadKey) === marker) return;
+      const decision = decideUpdateReload({
+        userInteracted,
+        audioActive: audioActive(),
+        pageHidden: document.visibilityState === 'hidden',
+      });
+      if (decision === 'wait') {
+        pendingReload = reason;
+        return;
+      }
+      pendingReload = null;
       refreshing = true;
       sessionStorage.setItem(reloadKey, marker);
       window.location.reload();
     };
+
+    document.addEventListener('visibilitychange', () => {
+      if (pendingReload && document.visibilityState === 'hidden') reloadOnce(pendingReload);
+    });
 
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       reloadOnce('controllerchange');

@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Stop new-version page refreshes from interrupting Listen Live: refresh waits once the visitor has interacted or audio is active; reproduced with a simulated publish and verified uninterrupted advancing audio in a production-mode copy.
 - [x] Create Wh0 Plays Sessions 259 with Bad Intentions for Friday, December 11, 2026 at 6 PM Pacific; 16 tracks, labels and cues preserved and ordered show_tracks mirrored; Shows click-through, adjacent navigation, artwork, reload, sitemap and desktop/mobile verified in preview.
 - [x] Create Wh0 Plays Sessions 258 with Rue Jay for Friday, December 4, 2026; all 14 cues and ordered tracks preserved and mirrored in show_tracks; Shows click-through, adjacent navigation, artwork, reload, and desktop/mobile verified in preview.
 - [x] Create Wh0 Plays Sessions 257 for Friday, November 27, 2026 with 16 timestamped tracks; route, sitemap, feed, navigation and show_tracks wired; page and Shows listing verified.
