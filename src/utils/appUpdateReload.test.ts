@@ -1,20 +1,21 @@
-import { expect, test } from 'bun:test';
+import { it } from 'node:test';
+import assert from 'node:assert/strict';
 import { decideUpdateReload } from './appUpdateReload';
 
-test('an untouched page with no audio may refresh for a new version', () => {
-  expect(decideUpdateReload({ userInteracted: false, audioActive: false, pageHidden: false })).toBe('reload-now');
+it('lets an untouched page with no audio refresh for a new version', () => {
+  assert.equal(decideUpdateReload({ userInteracted: false, audioActive: false, pageHidden: false }), 'reload-now');
 });
 
-test('never refreshes after the listener pressed Listen Live', () => {
-  expect(decideUpdateReload({ userInteracted: true, audioActive: true, pageHidden: false })).toBe('wait');
-  expect(decideUpdateReload({ userInteracted: true, audioActive: false, pageHidden: false })).toBe('wait');
+it('never refreshes after the listener pressed Listen Live', () => {
+  assert.equal(decideUpdateReload({ userInteracted: true, audioActive: true, pageHidden: false }), 'wait');
+  assert.equal(decideUpdateReload({ userInteracted: true, audioActive: false, pageHidden: false }), 'wait');
 });
 
-test('never refreshes while audio plays, even in a background tab', () => {
-  expect(decideUpdateReload({ userInteracted: true, audioActive: true, pageHidden: true })).toBe('wait');
-  expect(decideUpdateReload({ userInteracted: false, audioActive: true, pageHidden: true })).toBe('wait');
+it('never refreshes while audio plays, even in a background tab', () => {
+  assert.equal(decideUpdateReload({ userInteracted: true, audioActive: true, pageHidden: true }), 'wait');
+  assert.equal(decideUpdateReload({ userInteracted: false, audioActive: true, pageHidden: true }), 'wait');
 });
 
-test('a used page refreshes only once it is in the background and silent', () => {
-  expect(decideUpdateReload({ userInteracted: true, audioActive: false, pageHidden: true })).toBe('reload-now');
+it('refreshes a used page only once it is in the background and silent', () => {
+  assert.equal(decideUpdateReload({ userInteracted: true, audioActive: false, pageHidden: true }), 'reload-now');
 });
