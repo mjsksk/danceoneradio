@@ -361,7 +361,7 @@ function buildJsonLd(route: RouteMetadata, fullUrl: string, imageUrl: string, ba
     "@type": "RadioStation",
     name: "Dance One Radio",
     url: baseUrl,
-    logo: `${baseUrl}/lovable-uploads/c8f83eb5-b5ed-4bfd-88eb-604ca3cd2fe8.png`,
+    logo: `${baseUrl}/dance-one-radio-logo.png`,
   };
 
   if (route.episodeNumber && route.tracks && route.tracks.length > 0) {
