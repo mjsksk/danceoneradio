@@ -18,6 +18,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 
 // Admin components
 
+import { useNoAds } from '@/hooks/useNoAds';
 import NewsletterSubscribers from '@/components/admin/NewsletterSubscribers';
 import SubscriberGrowthChart from '@/components/admin/SubscriberGrowthChart';
 import NewsletterCampaign from '@/components/admin/NewsletterCampaign';
@@ -60,14 +61,7 @@ export default function Account() {
   );
 
   // Hide Google AdSense auto-ads when admin tab is active
-  useEffect(() => {
-    if (isAdmin) {
-      document.body.setAttribute('data-no-ads', 'true');
-      return () => {
-        document.body.removeAttribute('data-no-ads');
-      };
-    }
-  }, [isAdmin]);
+  useNoAds(Boolean(isAdmin));
 
   useEffect(() => {
     if (profile) {

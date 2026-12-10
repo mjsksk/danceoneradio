@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
@@ -16,14 +15,10 @@ import { PushDiagnostics } from "@/components/admin/PushDiagnostics";
 import NotificationHistory from "@/components/admin/NotificationHistory";
 import { PushSubscriberManager } from "@/components/admin/PushSubscriberManager";
 import { Card } from "@/components/ui/card";
+import { useNoAds } from "@/hooks/useNoAds";
 
 const Admin = () => {
-  useEffect(() => {
-    document.body.setAttribute('data-no-ads', 'true');
-    return () => {
-      document.body.removeAttribute('data-no-ads');
-    };
-  }, []);
+  useNoAds(true);
 
   return (
     <>

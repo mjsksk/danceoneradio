@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import SEO from '@/components/SEO';
 import { useLiveRadioPlayer } from '@/hooks/useLiveRadioPlayer';
 import { useLiveEqVisualizer } from '@/hooks/useLiveEqVisualizer';
+import { useNoAds } from '@/hooks/useNoAds';
 import { useAudioPlayer } from '@/contexts/AudioPlayerContext';
 import { PRIMARY_STREAM_URLS } from '@/config/streamUrls';
 
@@ -15,7 +16,7 @@ const Stage = () => {
   const { frequencyData } = useLiveEqVisualizer({ audioRef: audioPlayer.audioRef, isActive: audioPlayer.isPlaying });
   const levels = useRef<StageLevels>({ bars: [], bass: 0, mid: 0, high: 0 });
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [stageFailed, setStageFailed] = useState(false);
+  const [stageFailed, setStageFailed] = useState<string | null>(null);
   const [showUi, setShowUi] = useState(true);
   const hideTimer = useRef<number | null>(null);
 
@@ -33,7 +34,7 @@ const Stage = () => {
       return () => stage.dispose();
     } catch (error) {
       console.warn('Live Stage could not start', error);
-      setStageFailed(true);
+      setStageFailed(error instanceof Error ? error.message : String(error));
     }
   }, []);
 
@@ -43,10 +44,7 @@ const Stage = () => {
     hideTimer.current = window.setTimeout(() => setShowUi(false), 3500);
   };
 
-  useEffect(() => {
-    document.body.setAttribute('data-no-ads', 'stage');
-    return () => { if (document.body.getAttribute('data-no-ads') === 'stage') document.body.removeAttribute('data-no-ads'); };
-  }, []);
+  useNoAds(true, 'stage');
 
   useEffect(() => {
     pokeUi();
@@ -68,9 +66,12 @@ const Stage = () => {
         url="https://danceoneradio.com/stage"
       />
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
-      {stageFailed && (
+      {stageFailed !== null && (
         <div className="absolute inset-0 flex items-center justify-center px-8 text-center">
-          <p className="max-w-sm text-sm text-muted-foreground">This device can't show the 3D stage, but the radio still plays — press play below.</p>
+          <div className="max-w-sm">
+            <p className="text-sm text-muted-foreground">This device can't show the 3D stage, but the radio still plays — press play below.</p>
+            {stageFailed && <p className="mt-3 break-words text-xs text-muted-foreground/70">Reason: {stageFailed.slice(0, 160)}</p>}
+          </div>
         </div>
       )}
 
@@ -81,7 +82,7 @@ const Stage = () => {
           </Button>
           <div className="flex items-center gap-2 rounded-full border border-border/40 bg-background/30 px-4 py-2 backdrop-blur-xl">
             <span className={`h-2 w-2 rounded-full ${isPlaying ? 'animate-pulse bg-destructive' : 'bg-muted-foreground'}`} />
-            <span className="font-audiowide text-[11px] uppercase tracking-[0.35em] text-foreground">Live Stage</span>
+            <span className="font-['Orbitron'] text-[11px] font-bold uppercase tracking-[0.35em] text-foreground">Live Stage</span>
           </div>
           <Button variant="ghost" size="icon" onClick={goFullscreen} className="pointer-events-auto h-11 w-11 rounded-full border border-border/40 bg-background/30 backdrop-blur-xl" aria-label="Full screen">
             <Maximize2 className="h-5 w-5" />
@@ -98,10 +99,10 @@ const Stage = () => {
             {isPlaying ? <Pause className="h-6 w-6" /> : isLoading ? <Loader2 className="h-6 w-6 animate-spin" /> : <Play className="ml-0.5 h-6 w-6" />}
           </Button>
           <div className="min-w-0 flex-1">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+            <p className="font-['Orbitron'] text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground">
               {isPlaying ? 'Now playing · Dance One Radio' : isLoading ? 'Connecting…' : 'Press play to start the show'}
             </p>
-            <p className="truncate font-audiowide text-sm text-foreground sm:text-lg">{title}</p>
+            <p className="truncate font-['Orbitron'] text-sm font-bold text-foreground sm:text-lg">{title}</p>
           </div>
         </div>
       </div>
