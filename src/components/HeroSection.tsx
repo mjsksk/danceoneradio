@@ -3,7 +3,7 @@ import SocialShare from '@/components/SocialShare';
 import LiveRadioPlayer from './LiveRadioPlayer';
 import { PRIMARY_STREAM_URLS } from '@/config/streamUrls';
 import { RadioStreamService } from '@/utils/RadioStreamService';
-import { WavyBackground } from '@/components/ui/wavy-background';
+import GatewayFlow from '@/components/ui/gateway-flow';
 import { useAudioPlayer } from '@/contexts/AudioPlayerContext';
 import { Radio, Music2, Disc3 } from 'lucide-react';
 
@@ -46,15 +46,9 @@ const HeroSection = () => {
   const streamTitle = contextStreamTitle || '🎵 Dance One Radio - The Future of Electronic Music • Live DJ Sets • Progressive House • Trance • Techno • Deep House 🎵';
 
   return (
-    <WavyBackground
-      colors={["#7c3aed", "#6d28d9", "#8b5cf6", "#a78bfa", "#22d3ee"]}
-      waveOpacity={0.3}
-      blur={12}
-      speed="slow"
-      backgroundFill="hsl(222.2, 84%, 4.9%)"
-      containerClassName="min-h-screen"
-    >
-    <div className="mx-auto flex min-h-screen max-w-4xl flex-col justify-center px-4 pt-32 md:pt-36">
+    <div className="relative isolate min-h-screen overflow-hidden bg-background">
+      <GatewayFlow />
+    <div className="relative z-10 mx-auto flex min-h-screen max-w-4xl flex-col justify-center px-4 pt-32 md:pt-36">
         <div className="mb-4">
           <p className="sr-only">Live Stream</p>
           <div className="hero-logo flex justify-center">
@@ -115,7 +109,7 @@ const HeroSection = () => {
           </div>
         </div>
       </div>
-    </WavyBackground>
+    </div>
   );
 };
 export default HeroSection;

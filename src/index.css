@@ -26,6 +26,8 @@
     /* Dark space theme with neon accents */
     --background: 220 25% 5%;
     --foreground: 210 100% 95%;
+    --gateway-flow-line: hsl(0 0% 100% / 0.35);
+    --gateway-flow-particle: hsl(0 0% 100% / 0.7);
     
     /* Neon color palette */
     --cyber-blue: 200 100% 50%;

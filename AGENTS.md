@@ -8,3 +8,4 @@
 - Emit live-start conversions only inside the shared audio `playing` handler using a consumed user-intent marker; recovery events and unavailable pixels must never alter playback or replay old conversions.
 - Keep episode recovery in the shared audio provider, driven by advancing media time with a bounded fresh-download retry and position restoration; source switches and manual pauses cancel stale work so a `play` request cannot leave silent playback or permanent loading.
 - Route every automatic new-version page refresh through `decideUpdateReload`; a refresh may never happen after the visitor has interacted or while audio is active unless the tab is hidden and silent, so updates cannot stop playback.
+- Render the homepage Gateway Flow as a local, decorative canvas with visibility/motion guards and cleanup, not the supplied demo iframe; this preserves playback controls and avoids unrelated third-party scripts.
