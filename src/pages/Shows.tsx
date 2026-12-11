@@ -20,7 +20,7 @@ import { Button } from '@/components/ui/button';
 type Episode = MarioEpisode;
 
 // Array of episode numbers that have dedicated pages
-const availableEpisodePages = [0, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433];
+const availableEpisodePages = [0, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434];
 
 const PAGE_SIZE = 10;
 // Each "load more" step reveals this many additional shows
@@ -43,6 +43,15 @@ type FeedItem =
 // Upcoming FDA pages appear here until their RSS item is published. The
 // episode-number check below prevents a duplicate as soon as RSS catches up.
 const UPCOMING_FDA_EPISODES: Episode[] = [
+  {
+    title: 'Anthems of the week 434',
+    description: 'Tonight’s future dance anthems featuring Hilel Lev, Dodi, CAMELPHAT, Barry Can’t Swim, NERVO and more.',
+    pubDate: '2026-12-12T02:00:00Z',
+    enclosure: { url: '', type: 'audio/mpeg' },
+    duration: 'TBA',
+    guid: 'https://danceoneradio.com/episode/434',
+    episodeNumber: 434,
+  },
   {
     title: 'Anthems of the week 433',
     description: 'Future dance anthems that rule dance and electronic scene.',

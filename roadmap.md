@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Create Future Dance Anthems 434 for Friday, December 11, 2026 with all 18 timestamped tracks; route, sitemap, Shows listing and show_tracks wired; playback remains disabled until official RSS audio exists.
 - [x] Fix the Live Stage crash and rebuild it with a more advanced design
 - [x] Stop new-version page refreshes from interrupting Listen Live: refresh waits once the visitor has interacted or audio is active; reproduced with a simulated publish and verified uninterrupted advancing audio in a production-mode copy.
 - [x] Create Wh0 Plays Sessions 259 with Bad Intentions for Friday, December 11, 2026 at 6 PM Pacific; 16 tracks, labels and cues preserved and ordered show_tracks mirrored; Shows click-through, adjacent navigation, artwork, reload, sitemap and desktop/mobile verified in preview.
