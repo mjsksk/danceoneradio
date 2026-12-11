@@ -552,12 +552,10 @@ function fdaTracksSql(num: number, tracks: ParsedTrack[]): string {
   const values = tracks
     .map(
       (t) =>
-        `  (${num}, ${t.position}, '${t.title.replace(/'/g, "''")}', '${t.artist.replace(/'/g, "''")}', ${
-          t.timestamp ? `'${t.timestamp}'` : 'NULL'
-        })`,
+        `  (${num}, ${t.position}, '${t.title.replace(/'/g, "''")}', '${t.artist.replace(/'/g, "''")}')`,
     )
     .join(',\n');
-  return `-- Tracklist for episode ${num}\ninsert into public.show_tracks (episode_number, position, title, artist, timestamp)\nvalues\n${values};\n`;
+  return `-- Tracklist for episode ${num}\ninsert into public.show_tracks (episode_number, track_order, title, artist)\nvalues\n${values};\n`;
 }
 
 /* ------------------------------------------------------------------ main */
