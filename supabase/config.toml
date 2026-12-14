@@ -12,6 +12,9 @@ verify_jwt = false
 [functions.newsletter-campaign]
 verify_jwt = true
 
+[functions.newsletter-draft-mario]
+verify_jwt = true
+
 [functions.newsletter-unsubscribe]
 verify_jwt = false
 

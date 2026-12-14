@@ -5,10 +5,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
-import { Send, Mail, Eye, EyeOff, Loader2, CheckCircle, Users, FlaskConical, Upload, FileCode, X } from 'lucide-react';
+import { Send, Mail, Eye, EyeOff, Loader2, CheckCircle, Users, FlaskConical, Upload, FileCode, X, Save } from 'lucide-react';
 import DOMPurify from 'dompurify';
 import { toast } from 'sonner';
 import NewsletterTemplateGallery from './NewsletterTemplateGallery';
+import NewsletterDrafts, { DRAFTS_QUERY_KEY, requestDrafts, type NewsletterDraft } from './NewsletterDrafts';
+import { useQueryClient } from '@tanstack/react-query';
 
 const NewsletterCampaign = () => {
   const [subject, setSubject] = useState('');
@@ -19,6 +21,33 @@ const NewsletterCampaign = () => {
   const [lastResult, setLastResult] = useState<{ sent: number; total: number } | null>(null);
   const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const queryClient = useQueryClient();
+  const [activeDraft, setActiveDraft] = useState<NewsletterDraft | null>(null);
+  const [savingDraft, setSavingDraft] = useState(false);
+
+  const openDraft = (draft: NewsletterDraft) => {
+    if ((subject.trim() || content.trim()) && draft.id !== activeDraft?.id &&
+        !window.confirm('Replace what is in the composer with this draft?')) return;
+    setActiveDraft(draft);
+    setSubject(draft.subject);
+    setContent(draft.content);
+    setUploadedFileName(null);
+    setShowPreview(true);
+  };
+
+  const saveDraft = async () => {
+    if (!activeDraft || !subject.trim() || !content.trim()) return;
+    setSavingDraft(true);
+    try {
+      const res = await requestDrafts({ action: 'save', id: activeDraft.id, subject: subject.trim(), content: content.trim() });
+      queryClient.setQueryData(DRAFTS_QUERY_KEY, res);
+      toast.success('Draft saved');
+    } catch (error: any) {
+      toast.error(error.message || 'Could not save the draft');
+    } finally {
+      setSavingDraft(false);
+    }
+  };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -110,6 +139,17 @@ const NewsletterCampaign = () => {
       setLastResult({ sent: data.sent_count, total: data.total_subscribers });
       toast.success(`Newsletter sent to ${data.sent_count} subscribers!`);
       
+      // A draft that was really sent is marked so it is not sent twice by mistake
+      if (activeDraft) {
+        try {
+          const res = await requestDrafts({ action: 'status', id: activeDraft.id, status: 'sent' });
+          queryClient.setQueryData(DRAFTS_QUERY_KEY, res);
+        } catch (e) {
+          console.error('Could not mark draft as sent:', e);
+        }
+        setActiveDraft(null);
+      }
+
       // Clear form after successful send
       setSubject('');
       setContent('');
@@ -214,6 +254,24 @@ const NewsletterCampaign = () => {
       </div>
 
       <div className="space-y-4">
+        <NewsletterDrafts activeDraftId={activeDraft?.id ?? null} onOpen={openDraft} disabled={sending} />
+
+        {activeDraft && (
+          <div className="flex flex-wrap items-center gap-3 rounded-md border border-primary/40 bg-primary/5 px-3 py-2">
+            <span className="font-['Rajdhani'] text-sm">
+              Editing the draft for episode {activeDraft.episode_number}
+              {activeDraft.status === 'sent' ? ' (already sent once)' : ''}
+            </span>
+            <Button size="sm" variant="outline" className="gap-2" onClick={saveDraft} disabled={savingDraft || sending || !subject.trim() || !content.trim()}>
+              {savingDraft ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+              Save changes
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => { setActiveDraft(null); setSubject(''); setContent(''); setShowPreview(false); }} disabled={sending}>
+              Close draft
+            </Button>
+          </div>
+        )}
+
         {/* Subject */}
         <div>
           <label className="block text-sm font-['Orbitron'] mb-2 text-muted-foreground">
