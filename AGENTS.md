@@ -11,3 +11,4 @@
 - Render the homepage Gateway Flow as a local, decorative canvas with visibility/motion guards and cleanup, not the supplied demo iframe; this preserves playback controls and avoids unrelated third-party scripts.
 - Build the Live Stage scene imperatively with plain three.js inside one effect, never with react-three-fiber JSX; the dev component tagger injects data-* props that crash R3F objects.
 - Mark ad-free pages with the `useNoAds` hook, never CSS alone; Google forces its overlay ads visible with inline `!important`, which stylesheet rules cannot beat.
+- Reach `newsletter_drafts` only through the admin-checked `newsletter-draft-mario` function, which builds drafts with the pure helpers in its `draft.ts` and must never call the sender; this keeps drafts invisible to browsers and guarantees a draft only goes out when an admin presses Send.
