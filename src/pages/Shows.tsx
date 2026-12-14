@@ -45,11 +45,11 @@ type FeedItem =
 const UPCOMING_FDA_EPISODES: Episode[] = [
   {
     title: 'Anthems of the week 434',
-    description: 'Tonight’s future dance anthems featuring Hilel Lev, Dodi, CAMELPHAT, Barry Can’t Swim, NERVO and more.',
-    pubDate: '2026-12-12T02:00:00Z',
-    enclosure: { url: '', type: 'audio/mpeg' },
-    duration: 'TBA',
-    guid: 'https://danceoneradio.com/episode/434',
+    description: 'Future dance anthems featuring Hilel Lev, Dodi, CAMELPHAT, Barry Can’t Swim, NERVO and more.',
+    pubDate: '2026-12-14T15:42:54Z',
+    enclosure: { url: "https://media.blubrry.com/biggest_tunes_with_mario_135/mc.blubrry.com/biggest_tunes_with_mario_135/Biggest-Tunes-with-Mario-434-streamed.mp3?awCollectionId=673838&awEpisodeId=12352072&aw_0_azn.pgenre=Music&aw_0_1st.ri=blubrry&aw_0_azn.pcountry=US&aw_0_azn.planguage=en-us&cat_exclude=IAB1-8%2CIAB1-9%2CIAB7-41%2CIAB8-5%2CIAB8-18%2CIAB11-4%2CIAB23%2CIAB24%2CIAB25%2CIAB26&aw_0_cnt.rss=https%3A%2F%2Ffeeds.blubrry.com%2Ffeeds%2Fbiggest_tunes_with_mario_135.xml", type: 'audio/mpeg' },
+    duration: '1:00:22',
+    guid: 'https://blubrry.com/biggest_tunes_with_mario_135/156325852/anthems-of-the-week-434/',
     episodeNumber: 434,
   },
   {

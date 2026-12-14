@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Enable episode 434 with official RSS audio, December 14 release date and 1:00:22 runtime; real advancing audio, pause/resume, Shows navigation, mobile layout and 33 regression tests verified in preview.
 - [x] Create Future Dance Anthems 434 for Friday, December 11, 2026 with all 18 timestamped tracks; route, sitemap, Shows listing and show_tracks wired; playback remains disabled until official RSS audio exists.
 - [x] Fix the Live Stage crash and rebuild it with a more advanced design
 - [x] Stop new-version page refreshes from interrupting Listen Live: refresh waits once the visitor has interacted or audio is active; reproduced with a simulated publish and verified uninterrupted advancing audio in a production-mode copy.
