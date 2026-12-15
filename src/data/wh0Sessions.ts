@@ -13,6 +13,14 @@ export interface Wh0Session {
 
 export const WH0_SESSIONS: Wh0Session[] = [
   {
+    number: 260,
+    title: 'Wh0 Plays Sessions Episode 260',
+    blurb: '16 tracks • Tori Amos, James Hurr, Wh0, Low Steppa, Rue Jay, Revival House Project, Anelisa Lamola, Missy Elliot & more',
+    link: '/show/wh0-plays-sessions/260',
+    broadcastDate: '2026-12-18T18:00:00',
+    genres: 'House • Tech House • Dance',
+  },
+  {
     number: 259,
     title: 'Wh0 Plays Sessions Episode 259 with Bad Intentions',
     guest: 'Bad Intentions',
