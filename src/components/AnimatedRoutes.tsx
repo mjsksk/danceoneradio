@@ -68,6 +68,7 @@ const Episode431 = lazy(() => import('@/pages/Episode431'));
 const Episode432 = lazy(() => import('@/pages/Episode432'));
 const Episode433 = lazy(() => import('@/pages/Episode433'));
 const Episode434 = lazy(() => import('@/pages/Episode434'));
+const Episode435 = lazy(() => import('@/pages/Episode435'));
 const News = lazy(() => import('@/pages/News'));
 const NewsTopStories = lazy(() => import('@/pages/NewsTopStories'));
 const NewsArtistsReleases = lazy(() => import('@/pages/NewsArtistsReleases'));
@@ -199,6 +200,7 @@ export function AnimatedRoutes() {
         <Route path="/episode/432" element={<PageTransition><Episode432 /></PageTransition>} />
         <Route path="/episode/433" element={<PageTransition><Episode433 /></PageTransition>} />
         <Route path="/episode/434" element={<PageTransition><Episode434 /></PageTransition>} />
+        <Route path="/episode/435" element={<PageTransition><Episode435 /></PageTransition>} />
         <Route path="/news" element={<PageTransition><News /></PageTransition>} />
         <Route path="/news/top-stories" element={<PageTransition><NewsTopStories /></PageTransition>} />
         <Route path="/news/artists-releases" element={<PageTransition><NewsArtistsReleases /></PageTransition>} />

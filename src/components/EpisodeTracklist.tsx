@@ -5,9 +5,10 @@ import TrackAffiliateLinks from '@/components/TrackAffiliateLinks';
 
 interface EpisodeTracklistProps {
   episodeNumber: number;
+  cueTimes?: string[];
 }
 
-const EpisodeTracklist = ({ episodeNumber }: EpisodeTracklistProps) => {
+const EpisodeTracklist = ({ episodeNumber, cueTimes }: EpisodeTracklistProps) => {
   const { tracks, loading } = useShowTracks(episodeNumber);
 
   if (loading) {
@@ -49,6 +50,11 @@ const EpisodeTracklist = ({ episodeNumber }: EpisodeTracklistProps) => {
                     <p className="text-xs sm:text-sm text-muted-foreground break-words sm:truncate">
                       {track.artist}
                     </p>
+                    {cueTimes?.[track.track_order - 1] && (
+                      <p className="text-xs text-muted-foreground mt-1">
+                        {cueTimes[track.track_order - 1]}
+                      </p>
+                    )}
                     <div className="sm:hidden">
                       <TrackAffiliateLinks title={track.title} artist={track.artist} variant="mobile" />
                     </div>
