@@ -57,7 +57,7 @@ const MarioEpisodeCard = ({
             <div className="flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-neon" />
               <span>
-                {episode.pubDate ? formatBroadcastDate(episode.pubDate, { year: 'numeric', month: 'long', day: 'numeric' }) : 'Date to be announced'}
+                {formatBroadcastDate(episode.pubDate, { year: 'numeric', month: 'long', day: 'numeric' })}
               </span>
             </div>
             {episode.duration && (

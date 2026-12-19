@@ -150,7 +150,7 @@ const Episode435 = () => {
                   <div className="flex flex-wrap items-center justify-center gap-6 text-muted-foreground">
                     <div className="flex items-center gap-2">
                       <Calendar className="w-5 h-5 text-neon" />
-                      <span>Date to be announced</span>
+                      <span>December 18, 2026</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Clock className="w-5 h-5 text-neon-purple" />

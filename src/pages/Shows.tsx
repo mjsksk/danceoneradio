@@ -46,7 +46,7 @@ const UPCOMING_FDA_EPISODES: Episode[] = [
   {
     title: 'Anthems of the week 435',
     description: '15 future dance anthems featuring Justice, David Mackay, Jazzy & Chris Lorenzo, WhoMadeWho, Pete Tong & Poppy Baskcomb and more. Audio available after broadcast.',
-    pubDate: '',
+    pubDate: '2026-12-18T18:00:00-08:00',
     enclosure: { url: '', type: 'audio/mpeg' },
     duration: 'TBA',
     guid: 'upcoming-fda-435',
@@ -331,7 +331,7 @@ const Shows = () => {
     const fdaItems: FeedItem[] = displayedEpisodes.map((episode, index) => ({
       kind: 'fda',
       key: episode.guid || `fda-${index}`,
-      date: episode.pubDate ? new Date(episode.pubDate).getTime() || 0 : Number.MAX_SAFE_INTEGER,
+      date: new Date(episode.pubDate).getTime() || 0,
       episode,
       episodeNumber: episode.episodeNumber || (totalEpisodes - index),
     }));
