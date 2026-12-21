@@ -1,5 +1,6 @@
 # Roadmap
-- [x] Create Future Dance Anthems 435 for December 18, 2026 with all 15 supplied tracks and cues; Shows listing, route, sitemap and ordered show_tracks connected; disabled playback, direct reload, Shows navigation and desktop/mobile verified; 38 regression tests pass. Official audio not yet in RSS.
+- [x] Enable episode 435 with official RSS audio and 59:31 runtime; real advancing playback, pause/resume and Shows navigation verified; 38 regression tests pass.
+- [x] Create Future Dance Anthems 435 for December 18, 2026 with all 15 supplied tracks and cues; Shows listing, route, sitemap and ordered show_tracks connected; disabled playback, direct reload, Shows navigation and desktop/mobile verified; 38 regression tests pass. Official audio published; playback linking is tracked below.
 - [x] Create Wh0 Plays Sessions 260 for Friday, December 18, 2026 with all 16 supplied cues and ordered show_tracks; Shows click-through, previous/next navigation, sitemap, direct reload and desktop/mobile verified in preview.
 - [x] Prepare a review-only newsletter draft for each new Future Dance Anthems show (last sent email layout plus three news stories); episode 434 draft saved. Not checked: the real admin sign-in path, since signed-in checks are unavailable here.
 - [x] Enable episode 434 with official RSS audio, December 14 release date and 1:00:22 runtime; real advancing audio, pause/resume, Shows navigation, mobile layout and 33 regression tests verified in preview.
