@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Create Wh0 Plays Sessions 261 — Wh0 Plays/Wh0 Worx Special for Friday, December 25, 2026 with all 17 supplied cues and ordered show_tracks; Shows click-through, adjacent navigation, sitemap, direct reload and desktop/mobile verified; 38 regression tests pass.
 - [x] Enable episode 435 with official RSS audio and 59:31 runtime; real advancing playback, pause/resume and Shows navigation verified; 38 regression tests pass.
 - [x] Create Future Dance Anthems 435 for December 18, 2026 with all 15 supplied tracks and cues; Shows listing, route, sitemap and ordered show_tracks connected; disabled playback, direct reload, Shows navigation and desktop/mobile verified; 38 regression tests pass. Official audio published; playback linking is tracked below.
 - [x] Create Wh0 Plays Sessions 260 for Friday, December 18, 2026 with all 16 supplied cues and ordered show_tracks; Shows click-through, previous/next navigation, sitemap, direct reload and desktop/mobile verified in preview.
