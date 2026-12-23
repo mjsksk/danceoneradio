@@ -13,6 +13,14 @@ export interface Wh0Session {
 
 export const WH0_SESSIONS: Wh0Session[] = [
   {
+    number: 261,
+    title: 'Wh0 Plays Sessions Episode 261 — Wh0 Plays/Wh0 Worx Special',
+    blurb: '17 tracks • Roc DuBloc, Glaxxs, Wh0, Rue Jay, Alexander Som, The Cube Guys, Dario Núñez, Álex Now (ES) & more',
+    link: '/show/wh0-plays-sessions/261',
+    broadcastDate: '2026-12-25T18:00:00',
+    genres: 'House • Tech House • Dance',
+  },
+  {
     number: 260,
     title: 'Wh0 Plays Sessions Episode 260',
     blurb: '16 tracks • Tori Amos, James Hurr, Wh0, Low Steppa, Rue Jay, Revival House Project, Anelisa Lamola, Missy Elliot & more',

@@ -114,6 +114,7 @@ const Wh0PlaysSession257 = lazy(() => import('@/pages/Wh0PlaysSession257'));
 const Wh0PlaysSession258 = lazy(() => import('@/pages/Wh0PlaysSession258'));
 const Wh0PlaysSession259 = lazy(() => import('@/pages/Wh0PlaysSession259'));
 const Wh0PlaysSession260 = lazy(() => import('@/pages/Wh0PlaysSession260'));
+const Wh0PlaysSession261 = lazy(() => import('@/pages/Wh0PlaysSession261'));
 const SongRequests = lazy(() => import('@/pages/SongRequests'));
 const Genres = lazy(() => import('@/pages/Genres'));
 const Genre = lazy(() => import('@/pages/Genre'));
@@ -245,6 +246,7 @@ export function AnimatedRoutes() {
         <Route path="/show/wh0-plays-sessions/258" element={<PageTransition><Wh0PlaysSession258 /></PageTransition>} />
         <Route path="/show/wh0-plays-sessions/259" element={<PageTransition><Wh0PlaysSession259 /></PageTransition>} />
         <Route path="/show/wh0-plays-sessions/260" element={<PageTransition><Wh0PlaysSession260 /></PageTransition>} />
+        <Route path="/show/wh0-plays-sessions/261" element={<PageTransition><Wh0PlaysSession261 /></PageTransition>} />
         <Route path="/requests" element={<PageTransition><SongRequests /></PageTransition>} />
         <Route path="/genres" element={<PageTransition><Genres /></PageTransition>} />
         <Route path="/genres/:slug" element={<PageTransition><Genre /></PageTransition>} />
