@@ -19,6 +19,9 @@ export default {
 		},
 		extend: {
 			colors: {
+				'christmas-snow': 'hsl(var(--christmas-snow))',
+				'christmas-gold': 'hsl(var(--christmas-gold))',
+				'christmas-evergreen': 'hsl(var(--christmas-evergreen))',
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

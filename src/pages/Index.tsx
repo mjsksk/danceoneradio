@@ -1,4 +1,5 @@
 import Navigation from '@/components/Navigation';
+import ChristmasOverlay from '@/components/ChristmasOverlay';
 import HeroSection from '@/components/HeroSection';
 import ShowsSection from '@/components/ShowsSection';
 import TracksSection from '@/components/TracksSection';
@@ -16,6 +17,7 @@ const Index = () => {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden">
+      <ChristmasOverlay />
       <div className="relative z-10 flex flex-col min-h-screen">
         <SEO
           title="Dance One Radio | 24/7 Live Electronic Music & DJ Mixes"

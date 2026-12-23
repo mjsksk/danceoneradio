@@ -28,6 +28,9 @@
     --foreground: 210 100% 95%;
     --gateway-flow-line: hsl(0 0% 100% / 0.35);
     --gateway-flow-particle: hsl(0 0% 100% / 0.7);
+    --christmas-snow: 210 100% 95%;
+    --christmas-gold: 40 90% 72%;
+    --christmas-evergreen: 162 38% 36%;
     
     /* Neon color palette */
     --cyber-blue: 200 100% 50%;
@@ -716,4 +719,50 @@ body[data-no-ads] [data-vignette-loaded] {
 
 .consent-design-preview .fc-footer-buttons .fc-button {
   flex: 1 1 0 !important;
+}
+
+@layer components {
+  .christmas-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+  }
+  .christmas-overlay * { pointer-events: none; }
+  .christmas-snow { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .christmas-lights {
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    height: 140px;
+    overflow: visible;
+  }
+  .christmas-wire { fill: none; stroke: hsl(var(--christmas-evergreen) / .7); stroke-width: 1.4; }
+  .christmas-tone-0 { color: hsl(var(--accent)); }
+  .christmas-tone-1 { color: hsl(var(--primary)); }
+  .christmas-tone-2 { color: hsl(var(--christmas-gold)); }
+  .christmas-bulb {
+    filter: drop-shadow(0 0 5px currentColor);
+    animation: christmas-twinkle 4.5s ease-in-out infinite;
+  }
+  .christmas-corner { position: absolute; top: 90px; width: clamp(90px, 13vw, 190px); height: auto; }
+  .christmas-corner-left { left: 0; }
+  .christmas-corner-right { right: 0; transform: scaleX(-1); }
+  .christmas-evergreen { color: hsl(var(--christmas-evergreen)); opacity: .85; }
+  .christmas-ornament { filter: drop-shadow(0 0 6px currentColor); }
+  .christmas-overlay[data-motion='paused'] .christmas-bulb { animation-play-state: paused; }
+  @keyframes christmas-twinkle { 0%, 100% { opacity: .9; } 50% { opacity: .5; } }
+  @media (max-width: 640px) {
+    .christmas-lights { top: 72px; height: 80px; }
+    .christmas-bulb:nth-of-type(2n) { display: none; }
+    .christmas-corner { top: 90px; width: 75px; }
+    .christmas-corner .christmas-tone-2 { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .christmas-bulb { animation: none; }
+    .christmas-snow { display: none; }
+  }
 }
