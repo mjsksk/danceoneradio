@@ -39,8 +39,8 @@ interface CustomTemplate {
 
 const builtInTemplates: BuiltInTemplate[] = [
   {
-    id: 'christmas-eve-nonstop',
-    name: 'Christmas Eve Nonstop',
+    id: 'new-years-eve-nonstop',
+    name: 'New Year’s Eve Nonstop',
     description: 'Festive sets, a warm welcome and December 24 music news',
     icon: <Gift className="w-5 h-5" />,
     content: christmasNewsletterHtml,
