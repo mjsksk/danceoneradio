@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Provide PNG and embedded-image HTML previews for the mobile chat; all embedded images verified with external requests blocked. Actual mobile chat renderer cannot be inspected here; admin images verified with mocked sign-in.
 - [x] Restore the previous newsletter logo header and add Mario’s portrait plus Wh0 show artwork; all three public images load, desktop/mobile email layout and mocked-admin template preview checked. Nothing sent.
 - [x] Add the New Year’s Eve nonstop newsletter to Template Gallery and provide an importable HTML copy; template selection and preview verified with mocked admin responses, standalone desktop/mobile layout verified. Owner confirmed New Year’s Eve, December 31; nothing sent or scheduled.
 - [x] Add the temporary full Christmas homepage scene; desktop/mobile, unobstructed listening controls, reduced motion, hidden-tab pause, navigation cleanup, and January 7 midnight Pacific expiry without reload verified.
