@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Add the Christmas Eve nonstop newsletter to Template Gallery and provide an importable HTML copy; template selection and preview verified with mocked admin responses, standalone desktop/mobile layout verified. Uses Christmas Eve wording pending owner confirmation; nothing sent or scheduled.
 - [x] Add the temporary full Christmas homepage scene; desktop/mobile, unobstructed listening controls, reduced motion, hidden-tab pause, navigation cleanup, and January 7 midnight Pacific expiry without reload verified.
 - [x] Create Wh0 Plays Sessions 261 — Wh0 Plays/Wh0 Worx Special for Friday, December 25, 2026 with all 17 supplied cues and ordered show_tracks; Shows click-through, adjacent navigation, sitemap, direct reload and desktop/mobile verified; 38 regression tests pass.
 - [x] Enable episode 435 with official RSS audio and 59:31 runtime; real advancing playback, pause/resume and Shows navigation verified; 38 regression tests pass.

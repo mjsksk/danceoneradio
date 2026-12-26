@@ -10,6 +10,7 @@ import {
   Plus, Trash2, Save, Loader2, BookTemplate 
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { christmasNewsletterHtml } from '@/data/christmasNewsletter';
 import {
   Dialog,
   DialogContent,
@@ -37,6 +38,13 @@ interface CustomTemplate {
 }
 
 const builtInTemplates: BuiltInTemplate[] = [
+  {
+    id: 'christmas-eve-nonstop',
+    name: 'Christmas Eve Nonstop',
+    description: 'Festive sets, a warm welcome and December 24 music news',
+    icon: <Gift className="w-5 h-5" />,
+    content: christmasNewsletterHtml,
+  },
   {
     id: 'new-episode',
     name: 'New Episode',
