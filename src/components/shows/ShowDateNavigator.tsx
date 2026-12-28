@@ -171,13 +171,15 @@ const ShowDateNavigator = ({
               startScrollLeft: event.currentTarget.scrollLeft,
               moved: false,
             };
-            event.currentTarget.setPointerCapture(event.pointerId);
           }}
           onPointerMove={(event) => {
             const drag = dragState.current;
             if (!drag || drag.pointerId !== event.pointerId) return;
             const deltaX = event.clientX - drag.startX;
             if (Math.abs(deltaX) > 4) {
+              if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
+                event.currentTarget.setPointerCapture(event.pointerId);
+              }
               drag.moved = true;
               setIsDragging(true);
               event.preventDefault();
