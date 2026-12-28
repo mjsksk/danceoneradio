@@ -1,12 +1,11 @@
 import { it } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  addDaysToDateKey,
   dedupeByEpisodeNumber,
   filterByDateKey,
   findAdjacentShowDate,
+  getShowDateKeys,
   getStationDateKey,
-  getWeekDateKeys,
   isDateKey,
 } from './showTimeline';
 
@@ -45,17 +44,11 @@ it('finds the previous and next days that actually have shows', () => {
   assert.equal(findAdjacentShowDate(dates, '2026-12-25', 'next'), null);
 });
 
-it('validates date keys and builds a seven-day strip around the anchor', () => {
+it('validates date keys and lists only dates that actually have shows', () => {
   assert.equal(isDateKey('2026-02-29'), false);
   assert.equal(isDateKey('2028-02-29'), true);
-  assert.equal(addDaysToDateKey('2026-12-31', 1), '2027-01-01');
-  assert.deepEqual(getWeekDateKeys('2026-12-18'), [
-    '2026-12-15',
-    '2026-12-16',
-    '2026-12-17',
-    '2026-12-18',
-    '2026-12-19',
-    '2026-12-20',
-    '2026-12-21',
-  ]);
+  assert.deepEqual(
+    getShowDateKeys(['2026-12-25', '2026-12-18', '2026-12-18', '', 'not-a-date']),
+    ['2026-12-18', '2026-12-25'],
+  );
 });

@@ -5,13 +5,12 @@ import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
 import {
-  addDaysToDateKey,
   calendarDateToKey,
   dateKeyToCalendarDate,
   findAdjacentShowDate,
   formatDateKey,
+  getShowDateKeys,
   getStationDateKey,
-  getWeekDateKeys,
 } from '@/utils/showTimeline';
 
 interface ShowDateNavigatorProps {
@@ -35,17 +34,21 @@ const ShowDateNavigator = ({
   onSelectDate,
 }: ShowDateNavigatorProps) => {
   const [calendarOpen, setCalendarOpen] = useState(false);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
   const stripRef = useRef<HTMLDivElement | null>(null);
   const selectedDayRef = useRef<HTMLButtonElement | null>(null);
+  const dragState = useRef<{
+    pointerId: number;
+    startX: number;
+    startScrollLeft: number;
+    moved: boolean;
+  } | null>(null);
+  const suppressClick = useRef(false);
 
-  const sortedDates = useMemo(
-    () => Array.from(new Set(availableDates.filter(Boolean))).sort(),
-    [availableDates],
-  );
+  const sortedDates = useMemo(() => getShowDateKeys(availableDates), [availableDates]);
   const latestDate = sortedDates.at(-1);
   const anchorDate = selectedDate ?? latestDate ?? getStationDateKey(new Date());
-  const weekDates = useMemo(() => getWeekDateKeys(anchorDate), [anchorDate]);
+  const activeStripDate = sortedDates.includes(anchorDate) ? anchorDate : latestDate;
   const counts = useMemo(
     () =>
       availableDates.reduce<Record<string, number>>((acc, date) => {
@@ -63,16 +66,26 @@ const ShowDateNavigator = ({
     const selectedBox = selected.getBoundingClientRect();
     strip.scrollLeft +=
       selectedBox.left - stripBox.left - (stripBox.width - selectedBox.width) / 2;
-  }, [selectedDate, anchorDate]);
+  }, [selectedDate, activeStripDate]);
 
-  const previousShowDate = selectedDate
-    ? findAdjacentShowDate(sortedDates, selectedDate, 'previous')
-    : null;
-  const nextShowDate = selectedDate
-    ? findAdjacentShowDate(sortedDates, selectedDate, 'next')
-    : null;
+  const previousShowDate = findAdjacentShowDate(sortedDates, anchorDate, 'previous');
+  const nextShowDate = findAdjacentShowDate(sortedDates, anchorDate, 'next');
 
-  const moveDay = (days: number) => onSelectDate(addDaysToDateKey(anchorDate, days));
+  const moveShow = (direction: 'previous' | 'next') => {
+    const date = direction === 'previous' ? previousShowDate : nextShowDate;
+    if (date) onSelectDate(date);
+  };
+
+  const finishMouseDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragState.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    suppressClick.current = drag.moved;
+    dragState.current = null;
+    setIsDragging(false);
+  };
 
   return (
     <section
@@ -116,6 +129,7 @@ const ShowDateNavigator = ({
                 mode="single"
                 selected={selectedDate ? dateKeyToCalendarDate(selectedDate) : undefined}
                 defaultMonth={dateKeyToCalendarDate(anchorDate)}
+                disabled={(date) => !counts[calendarDateToKey(date)]}
                 onSelect={(date) => {
                   if (date) onSelectDate(calendarDateToKey(date));
                   setCalendarOpen(false);
@@ -134,8 +148,9 @@ const ShowDateNavigator = ({
           variant="outline"
           size="icon"
           className="h-10 w-10 shrink-0 border-primary/30"
-          onClick={() => moveDay(-1)}
-          aria-label="Previous day"
+          onClick={() => moveShow('previous')}
+          disabled={!previousShowDate}
+          aria-label="Previous show date"
         >
           <ChevronLeft className="h-5 w-5" />
         </Button>
@@ -143,31 +158,51 @@ const ShowDateNavigator = ({
         <div
           ref={stripRef}
           data-testid="show-date-strip"
-          className="flex-1 overflow-x-auto touch-pan-y [scrollbar-width:thin]"
-          onTouchStart={(event) => {
-            const touch = event.touches[0];
-            touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
+          className={cn(
+            'flex-1 cursor-grab select-none overflow-x-auto touch-pan-x touch-pan-y [scrollbar-width:thin]',
+            isDragging && 'cursor-grabbing',
+          )}
+          onPointerDown={(event) => {
+            if (event.pointerType === 'touch' || event.button !== 0) return;
+            suppressClick.current = false;
+            dragState.current = {
+              pointerId: event.pointerId,
+              startX: event.clientX,
+              startScrollLeft: event.currentTarget.scrollLeft,
+              moved: false,
+            };
+            event.currentTarget.setPointerCapture(event.pointerId);
           }}
-          onTouchEnd={(event) => {
-            const start = touchStart.current;
-            const touch = event.changedTouches[0];
-            touchStart.current = null;
-            if (!start || !touch) return;
-            const deltaX = touch.clientX - start.x;
-            const deltaY = touch.clientY - start.y;
-            if (Math.abs(deltaX) > 55 && Math.abs(deltaX) > Math.abs(deltaY)) {
-              moveDay(deltaX < 0 ? 1 : -1);
+          onPointerMove={(event) => {
+            const drag = dragState.current;
+            if (!drag || drag.pointerId !== event.pointerId) return;
+            const deltaX = event.clientX - drag.startX;
+            if (Math.abs(deltaX) > 4) {
+              drag.moved = true;
+              setIsDragging(true);
+              event.preventDefault();
+            }
+            if (drag.moved) {
+              event.currentTarget.scrollLeft = drag.startScrollLeft - deltaX;
             }
           }}
+          onPointerUp={finishMouseDrag}
+          onPointerCancel={finishMouseDrag}
+          onClickCapture={(event) => {
+            if (!suppressClick.current) return;
+            event.preventDefault();
+            event.stopPropagation();
+            suppressClick.current = false;
+          }}
         >
-          <div className="flex min-w-max snap-x snap-mandatory gap-2 pb-1">
-            {weekDates.map((date) => {
+          <div className={cn('flex min-w-max gap-2 pb-1', isDragging ? 'snap-none' : 'snap-x snap-mandatory')}>
+            {sortedDates.map((date) => {
               const isSelected = selectedDate === date;
               const count = counts[date] ?? 0;
               return (
                 <button
                   key={date}
-                  ref={isSelected ? selectedDayRef : undefined}
+                  ref={activeStripDate === date ? selectedDayRef : undefined}
                   type="button"
                   aria-pressed={isSelected}
                   aria-current={isSelected ? 'date' : undefined}
@@ -205,15 +240,16 @@ const ShowDateNavigator = ({
           variant="outline"
           size="icon"
           className="h-10 w-10 shrink-0 border-primary/30"
-          onClick={() => moveDay(1)}
-          aria-label="Next day"
+          onClick={() => moveShow('next')}
+          disabled={!nextShowDate}
+          aria-label="Next show date"
         >
           <ChevronRight className="h-5 w-5" />
         </Button>
       </div>
 
       <p className="mt-2 text-center text-xs text-muted-foreground font-['Rajdhani']">
-        Swipe or use the arrows to move one day at a time
+        Drag, swipe, or use the arrows to browse show dates
       </p>
 
       {selectedDate && !isLoading && resultCount === 0 && (

@@ -44,16 +44,9 @@ export function calendarDateToKey(date: Date): ShowDateKey {
   return `${year}-${month}-${day}`;
 }
 
-export function addDaysToDateKey(dateKey: ShowDateKey, days: number): ShowDateKey {
-  const [year, month, day] = dateKey.split('-').map(Number);
-  const date = new Date(Date.UTC(year, (month ?? 1) - 1, day));
-  date.setUTCDate(date.getUTCDate() + days);
-  return date.toISOString().slice(0, 10);
-}
-
-/** Seven days with the selected or latest show date in the centre. */
-export function getWeekDateKeys(anchorDate: ShowDateKey): ShowDateKey[] {
-  return Array.from({ length: 7 }, (_, index) => addDaysToDateKey(anchorDate, index - 3));
+/** Unique, valid broadcast dates, ordered oldest to newest for the timeline. */
+export function getShowDateKeys(availableDates: ShowDateKey[]): ShowDateKey[] {
+  return Array.from(new Set(availableDates.filter(isDateKey))).sort();
 }
 
 export function formatDateKey(
@@ -75,7 +68,7 @@ export function findAdjacentShowDate(
   selectedDate: ShowDateKey,
   direction: 'previous' | 'next',
 ): ShowDateKey | null {
-  const dates = Array.from(new Set(availableDates.filter(isDateKey))).sort();
+  const dates = getShowDateKeys(availableDates);
   if (direction === 'previous') {
     return dates.filter((date) => date < selectedDate).at(-1) ?? null;
   }
