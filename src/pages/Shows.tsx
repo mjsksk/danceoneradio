@@ -12,6 +12,14 @@ import { supabase } from '@/integrations/supabase/client';
 import { parseBroadcastDate } from '@/lib/broadcastTime';
 import { WH0_SESSIONS } from '@/data/wh0Sessions';
 import Wh0SessionCard from '@/components/shows/Wh0SessionCard';
+import ShowDateNavigator from '@/components/shows/ShowDateNavigator';
+import { FDA_ARCHIVE } from '@/data/fdaArchive';
+import {
+  dedupeByEpisodeNumber,
+  filterByDateKey,
+  getStationDateKey,
+  isDateKey,
+} from '@/utils/showTimeline';
 import MarioEpisodeCard, { type MarioEpisode } from '@/components/shows/MarioEpisodeCard';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
@@ -20,7 +28,7 @@ import { Button } from '@/components/ui/button';
 type Episode = MarioEpisode;
 
 // Array of episode numbers that have dedicated pages
-const availableEpisodePages = [0, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435];
+const availableEpisodePages = [0, ...FDA_ARCHIVE.map((episode) => episode.episodeNumber)];
 
 const PAGE_SIZE = 10;
 // Each "load more" step reveals this many additional shows
@@ -37,40 +45,8 @@ const SHOW_TABS: { value: ShowFilter; label: string }[] = [
 ];
 
 type FeedItem =
-  | { kind: 'fda'; key: string; date: number; episode: Episode; episodeNumber: number }
-  | { kind: 'wh0'; key: string; date: number; session: (typeof WH0_SESSIONS)[number] };
-
-// Upcoming FDA pages appear here until their RSS item is published. The
-// episode-number check below prevents a duplicate as soon as RSS catches up.
-const UPCOMING_FDA_EPISODES: Episode[] = [
-  {
-    title: 'Anthems of the week 435',
-    description: '15 future dance anthems featuring Justice, David Mackay, Jazzy & Chris Lorenzo, WhoMadeWho, Pete Tong & Poppy Baskcomb and more.',
-    pubDate: '2026-12-19T01:00:00Z',
-    enclosure: { url: "https://media.blubrry.com/biggest_tunes_with_mario_135/mc.blubrry.com/biggest_tunes_with_mario_135/Biggest-Tunes-with-Mario-435-streamed.mp3?awCollectionId=673838&awEpisodeId=12359716&aw_0_azn.pgenre=Music&aw_0_1st.ri=blubrry&aw_0_azn.pcountry=US&aw_0_azn.planguage=en-us&cat_exclude=IAB1-8%2CIAB1-9%2CIAB7-41%2CIAB8-5%2CIAB8-18%2CIAB11-4%2CIAB23%2CIAB24%2CIAB25%2CIAB26&aw_0_cnt.rss=https%3A%2F%2Ffeeds.blubrry.com%2Ffeeds%2Fbiggest_tunes_with_mario_135.xml", type: 'audio/mpeg' },
-    duration: '0:59:31',
-    guid: 'https://blubrry.com/biggest_tunes_with_mario_135/156382992/anthems-of-the-week-435/',
-    episodeNumber: 435,
-  },
-  {
-    title: 'Anthems of the week 434',
-    description: 'Future dance anthems featuring Hilel Lev, Dodi, CAMELPHAT, Barry Can’t Swim, NERVO and more.',
-    pubDate: '2026-12-14T15:42:54Z',
-    enclosure: { url: "https://media.blubrry.com/biggest_tunes_with_mario_135/mc.blubrry.com/biggest_tunes_with_mario_135/Biggest-Tunes-with-Mario-434-streamed.mp3?awCollectionId=673838&awEpisodeId=12352072&aw_0_azn.pgenre=Music&aw_0_1st.ri=blubrry&aw_0_azn.pcountry=US&aw_0_azn.planguage=en-us&cat_exclude=IAB1-8%2CIAB1-9%2CIAB7-41%2CIAB8-5%2CIAB8-18%2CIAB11-4%2CIAB23%2CIAB24%2CIAB25%2CIAB26&aw_0_cnt.rss=https%3A%2F%2Ffeeds.blubrry.com%2Ffeeds%2Fbiggest_tunes_with_mario_135.xml", type: 'audio/mpeg' },
-    duration: '1:00:22',
-    guid: 'https://blubrry.com/biggest_tunes_with_mario_135/156325852/anthems-of-the-week-434/',
-    episodeNumber: 434,
-  },
-  {
-    title: 'Anthems of the week 433',
-    description: 'Future dance anthems that rule dance and electronic scene.',
-    pubDate: '2026-12-04T18:54:27Z',
-    enclosure: { url: "https://media.blubrry.com/biggest_tunes_with_mario_135/mc.blubrry.com/biggest_tunes_with_mario_135/Biggest-Tunes-with-Mario-433-streamed.mp3?awCollectionId=673838&awEpisodeId=12341076&aw_0_azn.pgenre=Music&aw_0_1st.ri=blubrry&aw_0_azn.pcountry=US&aw_0_azn.planguage=en-us&cat_exclude=IAB1-8%2CIAB1-9%2CIAB7-41%2CIAB8-5%2CIAB8-18%2CIAB11-4%2CIAB23%2CIAB24%2CIAB25%2CIAB26&aw_0_cnt.rss=https%3A%2F%2Ffeeds.blubrry.com%2Ffeeds%2Fbiggest_tunes_with_mario_135.xml", type: 'audio/mpeg' },
-    duration: '1:40:37',
-    guid: 'https://blubrry.com/biggest_tunes_with_mario_135/156222000/anthems-of-the-week-433/',
-    episodeNumber: 433,
-  },
-];
+  | { kind: 'fda'; key: string; date: number; dateKey: string; episode: Episode; episodeNumber: number }
+  | { kind: 'wh0'; key: string; date: number; dateKey: string; session: (typeof WH0_SESSIONS)[number] };
 
 const Shows = () => {
   const [episodes, setEpisodes] = useState<Episode[]>([]);
@@ -89,6 +65,8 @@ const Shows = () => {
   const activeTab: ShowFilter = SHOW_TABS.some((t) => t.value === showParam) ? showParam : 'all';
   const pageParam = parseInt(searchParams.get('page') || '1', 10);
   const requestedPage = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
+  const dateParam = searchParams.get('date');
+  const selectedDate = isDateKey(dateParam) ? dateParam : null;
 
   const fetchEpisodes = async (retryCount = 0) => {
     const maxRetries = 3;
@@ -321,17 +299,23 @@ const Shows = () => {
   }, []);
 
   // ---- Unified, sorted feed -------------------------------------------------
-  const feedItems: FeedItem[] = useMemo(() => {
-    const rssEpisodeNumbers = new Set(episodes.map((episode) => episode.episodeNumber));
-    const upcomingEpisodes = UPCOMING_FDA_EPISODES.filter(
-      (episode) => !rssEpisodeNumbers.has(episode.episodeNumber)
-    );
-    const displayedEpisodes = [...episodes, ...upcomingEpisodes];
+  const allFeedItems: FeedItem[] = useMemo(() => {
+    const archiveEpisodes: Episode[] = FDA_ARCHIVE.map((episode) => ({
+      title: episode.title,
+      description: episode.description,
+      pubDate: `${episode.date}T18:00:00`,
+      enclosure: { url: episode.audioUrl, type: 'audio/mpeg' },
+      guid: `fda-archive-${episode.episodeNumber}`,
+      episodeNumber: episode.episodeNumber,
+    }));
+    // RSS episodes come first so their fresher metadata and audio win duplicates.
+    const displayedEpisodes = dedupeByEpisodeNumber([...episodes, ...archiveEpisodes]);
 
     const fdaItems: FeedItem[] = displayedEpisodes.map((episode, index) => ({
       kind: 'fda',
-      key: episode.guid || `fda-${index}`,
-      date: new Date(episode.pubDate).getTime() || 0,
+      key: episode.guid || `fda-${episode.episodeNumber || index}`,
+      date: parseBroadcastDate(episode.pubDate).getTime() || 0,
+      dateKey: getStationDateKey(episode.pubDate),
       episode,
       episodeNumber: episode.episodeNumber || (totalEpisodes - index),
     }));
@@ -340,6 +324,7 @@ const Shows = () => {
       kind: 'wh0',
       key: `wh0-${session.number}`,
       date: parseBroadcastDate(session.broadcastDate).getTime(),
+      dateKey: getStationDateKey(session.broadcastDate),
       session,
     }));
 
@@ -348,6 +333,15 @@ const Shows = () => {
 
     return merged.sort((a, b) => b.date - a.date);
   }, [episodes, totalEpisodes, activeTab]);
+
+  const availableDates = useMemo(
+    () => allFeedItems.map((item) => item.dateKey).filter(Boolean),
+    [allFeedItems],
+  );
+  const feedItems = useMemo(
+    () => filterByDateKey(allFeedItems, selectedDate),
+    [allFeedItems, selectedDate],
+  );
 
   const totalPages = Math.max(
     1,
@@ -376,6 +370,17 @@ const Shows = () => {
     params.delete('page');
     setSearchParams(params, { replace: false });
     scrollToFeed();
+  };
+
+  const handleDateChange = (date: string | null) => {
+    const params = new URLSearchParams(searchParams);
+    if (date) {
+      params.set('date', date);
+    } else {
+      params.delete('date');
+    }
+    params.delete('page');
+    setSearchParams(params, { replace: false });
   };
 
   const goToPage = (page: number, opts?: { scroll?: boolean; replace?: boolean }) => {
@@ -423,7 +428,7 @@ const Shows = () => {
         keywords="DJ shows, dance music podcast, electronic music mixes, radio shows, DJ mixes, Future Dance Anthems, Wh0 Plays Sessions"
         image="https://danceoneradio.com/lovable-uploads/mario-show.jpg"
         url={`${window.location.origin}/shows`}
-        noindex={currentPage > 1}
+        noindex={currentPage > 1 || selectedDate !== null}
       />
       {/* Optimized Background Image with lazy loading */}
       <div
@@ -493,6 +498,15 @@ const Shows = () => {
                   </TabsList>
                 </Tabs>
 
+                <ShowDateNavigator
+                  selectedDate={selectedDate}
+                  availableDates={availableDates}
+                  resultCount={feedItems.length}
+                  totalCount={allFeedItems.length}
+                  isLoading={loading}
+                  onSelectDate={handleDateChange}
+                />
+
                 <h2 className="sr-only">{activeTabLabel} episodes</h2>
 
                 {loading ? (
@@ -501,9 +515,11 @@ const Shows = () => {
                     <p className="mt-4 text-muted-foreground">Loading episodes...</p>
                   </div>
                 ) : pageItems.length === 0 ? (
-                  <div className="text-center py-12">
-                    <p className="text-muted-foreground">No episodes available</p>
-                  </div>
+                  selectedDate ? null : (
+                    <div className="text-center py-12">
+                      <p className="text-muted-foreground">No episodes available</p>
+                    </div>
+                  )
                 ) : (
                   <>
                     <p className="text-center text-sm text-muted-foreground mb-6 font-['Rajdhani']">

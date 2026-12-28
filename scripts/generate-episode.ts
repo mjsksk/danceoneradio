@@ -515,26 +515,26 @@ function updateAnimatedRoutes(episodeNumber: number): void {
   console.log('✓ Updated AnimatedRoutes.tsx routing');
 }
 
-function updateShowsPageAvailableEpisodes(episodeNumber: number): void {
-  const showsPath = path.join(process.cwd(), 'src', 'pages', 'Shows.tsx');
-  let showsContent = fs.readFileSync(showsPath, 'utf-8');
+function updateFdaArchive(episode: Episode): void {
+  const archivePath = path.join(process.cwd(), 'src', 'data', 'fdaArchive.ts');
+  let archive = fs.readFileSync(archivePath, 'utf-8');
+  if (new RegExp(`episodeNumber:\\s*${episode.number}\\b`).test(archive)) return;
 
-  // Find and update the availableEpisodePages array
-  const arrayMatch = showsContent.match(/const availableEpisodePages = \[([\d,\s]+)\];/);
-  
-  if (arrayMatch) {
-    const currentNumbers = arrayMatch[1].split(',').map(n => parseInt(n.trim())).filter(n => !isNaN(n));
-    if (!currentNumbers.includes(episodeNumber)) {
-      currentNumbers.push(episodeNumber);
-      currentNumbers.sort((a, b) => a - b);
-      const newArray = `const availableEpisodePages = [${currentNumbers.join(', ')}];`;
-      showsContent = showsContent.replace(/const availableEpisodePages = \[[\d,\s]+\];/, newArray);
-      fs.writeFileSync(showsPath, showsContent, 'utf-8');
-      console.log('✓ Updated Shows.tsx availableEpisodePages array');
-    }
-  } else {
-    console.warn('⚠️  Could not find availableEpisodePages array in Shows.tsx');
-  }
+  const parsedDate = new Date(episode.date);
+  const pad = (value: number) => String(value).padStart(2, '0');
+  const date = `${parsedDate.getFullYear()}-${pad(parsedDate.getMonth() + 1)}-${pad(parsedDate.getDate())}`;
+  const entry = [
+    '  {',
+    `    episodeNumber: ${episode.number},`,
+    `    title: ${JSON.stringify(episode.title)},`,
+    `    date: "${date}",`,
+    `    description: ${JSON.stringify(episode.description)},`,
+    `    audioUrl: ${JSON.stringify(episode.audioUrl)},`,
+    '  },',
+  ].join('\n');
+  archive = archive.replace(/\n\];\s*$/, `\n${entry}\n];\n`);
+  fs.writeFileSync(archivePath, archive, 'utf-8');
+  console.log('✓ Updated fdaArchive.ts dated episode archive');
 }
 
 function updatePrerenderConfig(episode: Episode): void {
@@ -608,9 +608,9 @@ async function main() {
     updateAppRouting(episode.number);
     updateAnimatedRoutes(episode.number);
 
-    // Update Shows page available episodes
-    console.log('\n📝 Updating Shows.tsx available episodes...');
-    updateShowsPageAvailableEpisodes(episode.number);
+    // Update the dated Shows archive
+    console.log('\n📝 Updating dated Shows archive...');
+    updateFdaArchive(episode);
 
     // Update prerender config
     console.log('\n🔧 Updating prerender configuration...');

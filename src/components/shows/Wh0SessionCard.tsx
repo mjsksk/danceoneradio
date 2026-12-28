@@ -4,9 +4,9 @@ import { Button } from '@/components/ui/button';
 import { Play, Calendar, Clock } from 'lucide-react';
 import {
   parseBroadcastDate,
-  formatBroadcastDate,
   formatBroadcastWeekdayTime,
 } from '@/lib/broadcastTime';
+import { formatDateKey, getStationDateKey } from '@/utils/showTimeline';
 import type { Wh0Session } from '@/data/wh0Sessions';
 
 interface Wh0SessionCardProps {
@@ -17,7 +17,7 @@ const Wh0SessionCard = ({ show }: Wh0SessionCardProps) => {
   const navigate = useNavigate();
   const broadcastDate = parseBroadcastDate(show.broadcastDate);
   const isUpcoming = new Date() <= broadcastDate;
-  const formattedDate = formatBroadcastDate(broadcastDate);
+  const formattedDate = formatDateKey(getStationDateKey(show.broadcastDate));
 
   const shareGuestShow = async (e: React.MouseEvent) => {
     e.preventDefault();

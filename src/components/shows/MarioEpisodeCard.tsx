@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Play, Pause, ExternalLink, Calendar, Clock } from 'lucide-react';
-import { formatBroadcastDate } from '@/lib/broadcastTime';
+import { formatDateKey, getStationDateKey } from '@/utils/showTimeline';
 
 export interface MarioEpisode {
   title: string;
@@ -57,7 +57,7 @@ const MarioEpisodeCard = ({
             <div className="flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-neon" />
               <span>
-                {formatBroadcastDate(episode.pubDate, { year: 'numeric', month: 'long', day: 'numeric' })}
+                {formatDateKey(getStationDateKey(episode.pubDate), { year: 'numeric', month: 'long', day: 'numeric' })}
               </span>
             </div>
             {episode.duration && (

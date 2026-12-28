@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Redo Shows with a swipeable BBC Sounds-style daily timeline, calendar picker, full dated archive, Pacific-date filtering, empty-day navigation and shareable URLs; 50 tests and desktop/mobile browser checks pass, including uninterrupted playback.
 - [x] Provide PNG and embedded-image HTML previews for the mobile chat; all embedded images verified with external requests blocked. Actual mobile chat renderer cannot be inspected here; admin images verified with mocked sign-in.
 - [x] Restore the previous newsletter logo header and add Mario’s portrait plus Wh0 show artwork; all three public images load, desktop/mobile email layout and mocked-admin template preview checked. Nothing sent.
 - [x] Add the New Year’s Eve nonstop newsletter to Template Gallery and provide an importable HTML copy; template selection and preview verified with mocked admin responses, standalone desktop/mobile layout verified. Owner confirmed New Year’s Eve, December 31; nothing sent or scheduled.

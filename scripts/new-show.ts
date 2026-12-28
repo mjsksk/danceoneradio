@@ -628,15 +628,21 @@ async function main() {
     );
     addSitemapUrl(`https://danceoneradio.com/episode/${num}`, 0.8);
 
-    // Shows feed: register the dedicated page
-    const showsPath = 'src/pages/Shows.tsx';
-    let shows = read(showsPath);
-    if (!new RegExp(`availableEpisodePages = \\[[^\\]]*\\b${num}\\b`).test(shows)) {
-      shows = shows.replace(
-        /const availableEpisodePages = \[([^\]]*)\]/,
-        (_m, list) => `const availableEpisodePages = [${list.trim().replace(/,$/, '')}, ${num}]`,
-      );
-      queueWrite(showsPath, shows);
+    // Shows feed: register the dedicated page in the dated archive.
+    const archivePath = 'src/data/fdaArchive.ts';
+    let archive = read(archivePath);
+    if (!new RegExp(`episodeNumber:\\s*${num}\\b`).test(archive)) {
+      const entry = [
+        '  {',
+        `    episodeNumber: ${num},`,
+        `    title: ${JSON.stringify(`Anthems of the week ${num}`)},`,
+        `    date: "${ymd(date)}",`,
+        `    description: ${JSON.stringify(`Episode ${num} tracklist featuring ${uniqueNames(tracks, 8)} and more.`)},`,
+        `    audioUrl: ${JSON.stringify(audioUrl)},`,
+        '  },',
+      ].join('\n');
+      archive = archive.replace(/\n\];\s*$/, `\n${entry}\n];\n`);
+      queueWrite(archivePath, archive);
     }
 
     const sqlPath = `scripts/output/episode-${num}-tracks.sql`;
