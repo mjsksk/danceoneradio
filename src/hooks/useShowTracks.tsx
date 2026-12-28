@@ -15,11 +15,31 @@ export interface ShowTrack {
   apple_music_url: string | null;
 }
 
-export const useShowTracks = (episodeNumber: number) => {
-  const [tracks, setTracks] = useState<ShowTrack[]>([]);
-  const [loading, setLoading] = useState(true);
+const showTracksCache = new Map<number, ShowTrack[]>();
+
+export const useShowTracks = (episodeNumber: number | null) => {
+  const [tracks, setTracks] = useState<ShowTrack[]>(() =>
+    episodeNumber !== null ? (showTracksCache.get(episodeNumber) ?? []) : [],
+  );
+  const [loading, setLoading] = useState(() =>
+    episodeNumber !== null ? !showTracksCache.has(episodeNumber) : false,
+  );
 
   useEffect(() => {
+    if (episodeNumber === null) {
+      setTracks([]);
+      setLoading(false);
+      return;
+    }
+
+    const cached = showTracksCache.get(episodeNumber);
+    if (cached) {
+      setTracks(cached);
+      setLoading(false);
+      return;
+    }
+
+    let cancelled = false;
     const fetchTracks = async () => {
       setLoading(true);
       const { data, error } = await supabase
@@ -28,13 +48,19 @@ export const useShowTracks = (episodeNumber: number) => {
         .eq('episode_number', episodeNumber)
         .order('track_order', { ascending: true });
 
+      if (cancelled) return;
       if (!error && data) {
-        setTracks(data as ShowTrack[]);
+        const rows = data as ShowTrack[];
+        showTracksCache.set(episodeNumber, rows);
+        setTracks(rows);
       }
       setLoading(false);
     };
 
     fetchTracks();
+    return () => {
+      cancelled = true;
+    };
   }, [episodeNumber]);
 
   return { tracks, loading };

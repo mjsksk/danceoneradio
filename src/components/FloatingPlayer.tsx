@@ -3,6 +3,9 @@ import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useAudioPlayer } from '@/contexts/AudioPlayerContext';
 import stationLogo from '@/assets/dance-one-logo.png';
+import { useShowTracks } from '@/hooks/useShowTracks';
+import { EPISODE_CUE_TIMES } from '@/data/episodeCueTimes';
+import { getActiveShowTrack } from '@/utils/episodeTrackTiming';
 
 // Available episode numbers (must match AudioPlayerContext)
 const AVAILABLE_EPISODES = [403, 402, 401, 400, 399, 398, 397, 396, 395, 394, 393, 392, 391, 390, 389];
@@ -25,6 +28,18 @@ const FloatingPlayer = () => {
     closePlayer,
     toggleAutoplay,
   } = useAudioPlayer();
+
+  const episodeCueTimes =
+    source === 'episode' && episodeInfo?.number
+      ? EPISODE_CUE_TIMES[episodeInfo.number]
+      : undefined;
+  const { tracks: episodeTracks } = useShowTracks(
+    episodeCueTimes && episodeInfo?.number ? episodeInfo.number : null,
+  );
+  const activeEpisodeTrack =
+    source === 'episode' && episodeCueTimes
+      ? getActiveShowTrack(episodeTracks, currentTime, episodeCueTimes)
+      : null;
 
   if (!isVisible) return null;
 
@@ -69,7 +84,9 @@ const FloatingPlayer = () => {
 
   const displayTitle = source === 'live' 
     ? streamTitle.replace(/🎵+\s*/g, '').trim() 
-    : episodeInfo?.title || 'Unknown';
+    : activeEpisodeTrack
+      ? `${activeEpisodeTrack.artist} — ${activeEpisodeTrack.title}`
+      : episodeInfo?.title || 'Unknown';
 
   const displayImage = albumArt || stationLogo;
 
@@ -97,7 +114,10 @@ const FloatingPlayer = () => {
               ) : (
                 <span className="flex items-center gap-1 text-xs text-neon-purple">
                   <Music className="w-3 h-3" />
-                  <span>Episode {episodeInfo?.number}</span>
+                  <span>
+                    Episode {episodeInfo?.number}
+                    {activeEpisodeTrack ? ` · Track ${activeEpisodeTrack.track_order}` : ''}
+                  </span>
                 </span>
               )}
             </div>

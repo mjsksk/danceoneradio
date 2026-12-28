@@ -15,6 +15,9 @@ import { useState, useEffect } from 'react';
 import { useAudioPlayer } from '@/contexts/AudioPlayerContext';
 import { useAuth } from '@/contexts/AuthContext';
 import { useListeningProgress } from '@/hooks/useListeningProgress';
+import { useShowTracks } from '@/hooks/useShowTracks';
+import { EPISODE_CUE_TIMES } from '@/data/episodeCueTimes';
+import { getActiveShowTrack } from '@/utils/episodeTrackTiming';
 
 const Episode435 = () => {
   const { user } = useAuth();
@@ -30,6 +33,9 @@ const Episode435 = () => {
   const isLoading = isCurrent && audioPlayer.isLoading;
   const currentTime = isCurrent ? audioPlayer.currentTime : 0;
   const duration = isCurrent ? audioPlayer.duration : 0;
+  const cueTimes = EPISODE_CUE_TIMES[episodeNumber];
+  const { tracks } = useShowTracks(episodeNumber);
+  const activeTrack = isCurrent ? getActiveShowTrack(tracks, currentTime, cueTimes) : null;
 
   const [bgLoaded, setBgLoaded] = useState(false);
 
@@ -78,6 +84,19 @@ const Episode435 = () => {
     const x = e.clientX - rect.left;
     const percentage = x / rect.width;
     audioPlayer.seek(percentage * duration);
+  };
+
+  const handleSelectCueTime = (seconds: number) => {
+    if (!audioUrl) return;
+    if (isCurrent) {
+      audioPlayer.seek(seconds);
+      if (!audioPlayer.isPlaying && !audioPlayer.isLoading) {
+        audioPlayer.resume();
+      }
+    } else {
+      audioPlayer.playEpisode({ number: episodeNumber, title: episodeTitle, audioUrl });
+      setTimeout(() => audioPlayer.seek(seconds), 500);
+    }
   };
 
   const formatTime = (timeInSeconds: number) => {
@@ -192,6 +211,11 @@ const Episode435 = () => {
                             <p className="text-sm text-muted-foreground">
                               {audioUrl ? 'Episode 435 - Anthems of the week' : 'Episode 435 - Audio available after broadcast'}
                             </p>
+                            {activeTrack && (
+                              <p data-testid="episode-now-playing" className="text-xs sm:text-sm text-neon mt-1 truncate">
+                                Now Playing: {activeTrack.artist} — {activeTrack.title}
+                              </p>
+                            )}
                           </div>
                         </div>
 
@@ -279,7 +303,11 @@ const Episode435 = () => {
 
           <GoogleAds key="episode435-ad" slot="6777392184" />
 
-          <EpisodeTracklist episodeNumber={episodeNumber} cueTimes={['00:00', '03:50', '06:00', '10:55', '12:51', '17:23', '21:38', '24:45', '28:32', '33:02', '35:48', '41:31', '45:15', '51:31', '55:31']} />
+          <EpisodeTracklist
+            episodeNumber={episodeNumber}
+            cueTimes={cueTimes}
+            onSelectCueTime={handleSelectCueTime}
+          />
         </main>
 
         <Footer />
