@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Create Wh0 Plays Sessions 262 for Friday, January 1, 2027 with all 14 supplied tracks and cues; route, sitemap, Shows feed, adjacent navigation and ordered show_tracks connected.
 - [x] Redo Shows with a mouse-draggable and touch-swipeable show-date timeline, calendar limited to broadcast dates, full dated archive, Pacific-date filtering and shareable URLs; 50 tests and desktop/mobile browser checks pass, including uninterrupted playback.
 - [x] Provide PNG and embedded-image HTML previews for the mobile chat; all embedded images verified with external requests blocked. Actual mobile chat renderer cannot be inspected here; admin images verified with mocked sign-in.
 - [x] Restore the previous newsletter logo header and add Mario’s portrait plus Wh0 show artwork; all three public images load, desktop/mobile email layout and mocked-admin template preview checked. Nothing sent.

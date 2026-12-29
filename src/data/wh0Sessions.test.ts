@@ -22,3 +22,10 @@ it('schedules session 260 for Friday December 18 at 6 PM Pacific without an inve
   assert.equal(session.broadcastDate, '2026-12-18T18:00:00');
   assert.equal(session.guest, undefined);
 });
+
+it('schedules session 262 for Friday January 1, 2027 at 6 PM Pacific', () => {
+  const session = WH0_SESSIONS.find((show) => show.number === 262);
+  assert.ok(session);
+  assert.equal(session.broadcastDate, '2027-01-01T18:00:00');
+  assert.equal(session.guest, undefined);
+});
