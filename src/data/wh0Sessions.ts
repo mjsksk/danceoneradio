@@ -13,6 +13,14 @@ export interface Wh0Session {
 
 export const WH0_SESSIONS: Wh0Session[] = [
   {
+    number: 262,
+    title: 'Wh0 Plays Sessions Episode 262',
+    blurb: '14 tracks • Alaia, Gallo, Costa (UK), Kristofson, Rue Jay, Kuuda, Costa UK, TRIPL & more',
+    link: '/show/wh0-plays-sessions/262',
+    broadcastDate: '2027-01-01T18:00:00',
+    genres: 'House • Tech House • Dance',
+  },
+  {
     number: 261,
     title: 'Wh0 Plays Sessions Episode 261 — Wh0 Plays/Wh0 Worx Special',
     blurb: '17 tracks • Roc DuBloc, Glaxxs, Wh0, Rue Jay, Alexander Som, The Cube Guys, Dario Núñez, Álex Now (ES) & more',
